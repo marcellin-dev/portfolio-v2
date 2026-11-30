@@ -1,26 +1,223 @@
+import type { Locale } from "@/lib/i18n";
 
-export type ProjectCategory = "ai" | "fintech" | "enterprise" | "devops";
+export type ProjectCategory = "ai" | "fintech" | "enterprise" | "mobile" | "web" | "devops";
+export type LinkKind = "playstore" | "appstore" | "web";
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+  kind: LinkKind;
+}
+
+export const CATEGORY_LABELS: Record<ProjectCategory, { fr: string; en: string }> = {
+  ai: { fr: "IA appliquée", en: "Applied AI" },
+  fintech: { fr: "Fintech", en: "Fintech" },
+  mobile: { fr: "Mobile", en: "Mobile" },
+  web: { fr: "Web", en: "Web" },
+  enterprise: { fr: "Outils métier", en: "Business tools" },
+  devops: { fr: "DevOps", en: "DevOps" },
+};
+
+export function getCategoryLabel(cat: ProjectCategory, locale: Locale): string {
+  return CATEGORY_LABELS[cat][locale];
+}
 
 export interface Project {
   slug: string;
   featured: boolean;
-  category: ProjectCategory;
-  imageKey?: string | null; // key to resolve in component
+  categories: ProjectCategory[];
+  imageKey?: string | null;
   title: { fr: string; en: string };
   summary: { fr: string; en: string };
-  role: { fr: string; en: string };
+  role?: { fr: string; en: string }; // omis quand non confirmé publiquement
   context: { fr: string; en: string };
   achievements: { fr: string[]; en: string[] };
   technologies: string[];
   results?: { fr: string[]; en: string[] };
-  links?: { label: string; url: string }[];
+  links?: ProjectLink[];
 }
 
 export const projects: Project[] = [
+  // ── Featured ──────────────────────────────────────────────────────────────
+
+  {
+    slug: "freemopay",
+    featured: true,
+    categories: ["fintech", "mobile"],
+    imageKey: "freemopay",
+    title: {
+      fr: "FreemoPay — Ingénierie des paiements",
+      en: "FreemoPay — Payment Engineering",
+    },
+    summary: {
+      fr: "Rôle de Head of Engineering chez FreemoPay / Freemo Solutions SARL : pilotage de l'équipe technique, architecture microservices, intégrations de paiement et exploitation des systèmes. Application mobile disponible sur Play Store et App Store.",
+      en: "Head of Engineering at FreemoPay / Freemo Solutions SARL: engineering team leadership, microservices architecture, payment integrations, and system operations. Mobile app available on Play Store and App Store.",
+    },
+    role: {
+      fr: "Head of Engineering — coordination de l'équipe, décisions techniques, supervision des intégrations et de la production.",
+      en: "Head of Engineering — team coordination, technical decisions, oversight of integrations and production.",
+    },
+    context: {
+      fr: "FreemoPay est une solution de paiement et d'épargne collective au Cameroun. L'application mobile (disponible sur Play Store et App Store) permet aux utilisateurs de gérer leurs tontines, cotisations et épargne de groupe. L'équipe technique intègre plusieurs opérateurs Mobile Money et déploie les services en production.",
+      en: "FreemoPay is a payment and collective savings solution in Cameroon. The mobile app (available on Play Store and App Store) lets users manage their tontines, contributions, and group savings. The engineering team integrates multiple Mobile Money operators and deploys services in production.",
+    },
+    achievements: {
+      fr: [
+        "Pilotage de l'équipe technique et des projets d'intégration de solutions de paiement.",
+        "Architecture microservices avec gRPC, BullMQ et RabbitMQ pour les flux de paiement.",
+        "Coordination des partenaires techniques, contribution à la sécurité et à la fiabilité des transactions.",
+        "Supervision des serveurs, gestion des incidents, amélioration des processus opérationnels.",
+        "Configuration et exploitation des VPS ; pipelines Jenkins pour le déploiement continu.",
+        "Coordination et contribution au développement de l'application mobile (Play Store & App Store) : groupes d'épargne, suivi des cotisations et rappels automatiques.",
+      ],
+      en: [
+        "Led the engineering team and payment integration projects.",
+        "Microservices architecture with gRPC, BullMQ, and RabbitMQ for payment flows.",
+        "Coordinated technical partners, contributed to transaction security and reliability.",
+        "Oversaw servers, managed incidents, improved operational processes.",
+        "VPS configuration and operations; Jenkins pipelines for continuous deployment.",
+        "Coordinated and contributed to mobile app development (Play Store & App Store): group savings, contribution tracking, and automatic reminders.",
+      ],
+    },
+    technologies: ["Node.js", "NestJS", "gRPC", "BullMQ", "RabbitMQ", "PostgreSQL", "Docker", "Nginx", "Jenkins"],
+    results: { fr: [], en: [] },
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.freemopay.freemoapp&hl=fr",
+        kind: "playstore",
+      },
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/cm/app/freemopay/id6746784756",
+        kind: "appstore",
+      },
+    ],
+  },
+
+  {
+    slug: "farmup",
+    featured: true,
+    categories: ["enterprise", "web"],
+    imageKey: null,
+    title: {
+      fr: "FarmUp — Gestion d'élevage",
+      en: "FarmUp — Livestock Management",
+    },
+    summary: {
+      fr: "Application web métier pour les éleveurs africains : suivi des bandes, santé animale, stocks et tableau de bord financier par cycle d'élevage.",
+      en: "Business web app for African livestock farmers: flock tracking, animal health records, inventory management, and per-cycle financial dashboard.",
+    },
+    context: {
+      fr: "FarmUp accompagne les éleveurs dans la gestion quotidienne de leurs exploitations : suivi des cycles d'élevage, mortalité, poids, historique sanitaire, stocks de provende et de médicaments, suivi financier.",
+      en: "FarmUp supports farmers in daily farm management: livestock cycle tracking, mortality, weight, health history, feed and medicine stock, and financial monitoring.",
+    },
+    achievements: {
+      fr: [
+        "Journal quotidien par bande : mortalité, poids et historique sanitaire.",
+        "Stocks de provende et de médicaments avec alertes de réapprovisionnement.",
+        "Tableau de bord financier : revenus, dépenses, marge et rentabilité par cycle.",
+        "Calendrier des cycles d'élevage et alertes opérationnelles.",
+        "Accès depuis un navigateur, sans installation.",
+      ],
+      en: [
+        "Daily flock journal: mortality, weight, and health history.",
+        "Feed and medicine stock management with reorder alerts.",
+        "Financial dashboard: revenues, expenses, margin, and per-cycle profitability.",
+        "Livestock cycle calendar and operational alerts.",
+        "Browser-based access, no installation required.",
+      ],
+    },
+    technologies: [],
+    links: [
+      { label: "farmup.app", url: "https://farmup.app/fr", kind: "web" },
+    ],
+  },
+
+  {
+    slug: "melo",
+    featured: true,
+    categories: ["ai", "web"],
+    imageKey: null,
+    title: {
+      fr: "MELO — Chansons personnalisées par IA",
+      en: "MELO — AI-generated Personalized Songs",
+    },
+    summary: {
+      fr: "Création de chansons personnalisées à partir d'une occasion, d'un destinataire, de souvenirs et d'un style musical — avec validation des paroles et génération audio asynchrone.",
+      en: "Create personalized songs from an occasion, recipient, memories, and music style — with lyrics validation and asynchronous audio generation.",
+    },
+    context: {
+      fr: "MELO génère une chanson sur-mesure à partir d'une occasion (anniversaire, mariage, réussite…) et d'un style musical (Afrobeat, Amapiano, R&B, gospel, acoustique, reggae…). L'utilisateur valide ou régénère les paroles avant la production audio.",
+      en: "MELO generates a custom song from an occasion (birthday, wedding, achievement…) and a musical style (Afrobeat, Amapiano, R&B, gospel, acoustic, reggae…). The user validates or regenerates lyrics before audio production.",
+    },
+    achievements: {
+      fr: [
+        "Parcours de création : occasion, destinataire, souvenirs et style musical.",
+        "Génération et validation ou régénération des paroles avant la production audio.",
+        "Extrait gratuit de 45 secondes ; déblocage de la chanson complète via crédits.",
+        "Bibliothèque personnelle, téléchargement MP3 et partage par lien sans compte requis.",
+        "Système de crédits et de coupons.",
+      ],
+      en: [
+        "Creation flow: occasion, recipient, memories, and music style.",
+        "Lyrics generation then validation or regeneration before audio production.",
+        "Free 45-second preview; unlock full song via credits.",
+        "Personal library, MP3 download, and shareable link without requiring an account.",
+        "Credit and coupon system.",
+      ],
+    },
+    technologies: [],
+    links: [
+      { label: "melo.lasolutions.net", url: "https://melo.lasolutions.net/fr", kind: "web" },
+    ],
+  },
+
+  {
+    slug: "getkado",
+    featured: true,
+    categories: ["enterprise", "web"],
+    imageKey: null,
+    title: {
+      fr: "GetKado — Fidélisation des commerces",
+      en: "GetKado — Merchant Loyalty",
+    },
+    summary: {
+      fr: "Outil de fidélisation pour les commerces : cartes physiques personnalisées, attribution de points en caisse, campagnes WhatsApp automatisées et tableau de bord.",
+      en: "Loyalty tool for merchants: personalized physical cards, in-store point attribution, automated WhatsApp campaigns, and dashboard.",
+    },
+    context: {
+      fr: "GetKado propose aux commerçants un système de cartes de fidélité physiques avec scan en caisse pour attribuer des points, des récompenses, des campagnes WhatsApp et un fonctionnement hors ligne avec synchronisation à la reconnexion.",
+      en: "GetKado gives merchants a physical loyalty card system with checkout scanning for point attribution, rewards, WhatsApp campaigns, and offline functionality with sync on reconnect.",
+    },
+    achievements: {
+      fr: [
+        "Cartes de fidélité physiques personnalisées et scan en caisse pour l'attribution des points.",
+        "Récompenses, cartes cadeaux et fonctions de gamification.",
+        "Campagnes WhatsApp automatisées pour les relances clients.",
+        "Fonctionnement hors ligne avec synchronisation à la reconnexion.",
+        "Tableau de bord : suivi des points de vente, caissiers et volumes de cartes.",
+      ],
+      en: [
+        "Personalized physical loyalty cards with checkout scanning for point attribution.",
+        "Rewards, gift cards, and gamification features.",
+        "Automated WhatsApp campaigns for customer re-engagement.",
+        "Offline functionality with sync on reconnect.",
+        "Dashboard: tracking points of sale, cashiers, and card volumes.",
+      ],
+    },
+    technologies: [],
+    links: [
+      { label: "getkado.net", url: "https://getkado.net/", kind: "web" },
+    ],
+  },
+
+  // ── Catalogue ─────────────────────────────────────────────────────────────
+
   {
     slug: "assistant-whatsapp-calendar",
-    featured: true,
-    category: "ai",
+    featured: false,
+    categories: ["ai"],
     imageKey: null,
     title: {
       fr: "Assistant WhatsApp & Google Calendar",
@@ -66,54 +263,11 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    slug: "freemopay",
-    featured: true,
-    category: "fintech",
-    imageKey: "freemopay",
-    title: {
-      fr: "FreemoPay — Ingénierie des paiements",
-      en: "FreemoPay — Payment Engineering",
-    },
-    summary: {
-      fr: "Rôle de Head of Engineering chez FreemoPay / Freemo Solutions SARL : pilotage de l'équipe technique, intégrations de paiement et exploitation des systèmes.",
-      en: "Head of Engineering at FreemoPay / Freemo Solutions SARL: engineering team leadership, payment integrations, and system operations.",
-    },
-    role: {
-      fr: "Head of Engineering — coordination de l'équipe, décisions techniques, supervision des intégrations et de la production.",
-      en: "Head of Engineering — team coordination, technical decisions, oversight of integrations and production.",
-    },
-    context: {
-      fr: "FreemoPay est une solution de paiement et d'épargne collective au Cameroun. L'équipe technique intègre plusieurs opérateurs (Mobile Money, etc.), déploie et exploite les services en production.",
-      en: "FreemoPay is a payment and collective savings solution in Cameroon. The engineering team integrates multiple operators (Mobile Money, etc.) and deploys and operates services in production.",
-    },
-    achievements: {
-      fr: [
-        "Pilotage de l'équipe technique et des projets d'intégration de solutions de paiement.",
-        "Coordination des partenaires techniques, contribution à la sécurité et à la fiabilité des transactions.",
-        "Supervision des serveurs, gestion des incidents, amélioration des processus opérationnels.",
-        "Développement de l'application mobile Flutter (disponible sur Play Store) : épargne collaborative, rappels automatiques.",
-      ],
-      en: [
-        "Led the engineering team and payment integration projects.",
-        "Coordinated technical partners, contributed to transaction security and reliability.",
-        "Oversaw servers, managed incidents, improved operational processes.",
-        "Developed the Flutter mobile application (available on Play Store): collective savings, automatic reminders.",
-      ],
-    },
-    technologies: ["Node.js", "NestJS", "Flutter", "PostgreSQL", "Docker", "Nginx", "GitHub Actions"],
-    results: {
-      fr: [],
-      en: [],
-    },
-    links: [
-      { label: "Application mobile (Play Store)", url: "https://play.google.com/store/apps/details?id=com.freemopay.app" },
-    ],
-  },
+
   {
     slug: "kamix",
-    featured: true,
-    category: "fintech",
+    featured: false,
+    categories: ["fintech"],
     imageKey: "kamix",
     title: {
       fr: "Kamix — Plateforme KPI & outils crypto",
@@ -147,10 +301,57 @@ export const projects: Project[] = [
     },
     technologies: ["Node.js", "React", "MongoDB", "TypeScript", "Docker", "GitHub Actions"],
   },
+
+  {
+    slug: "monix",
+    featured: false,
+    categories: ["fintech", "mobile"],
+    imageKey: null,
+    title: {
+      fr: "Monix — Cartes virtuelles & paiements en ligne",
+      en: "Monix — Virtual Cards & Online Payments",
+    },
+    summary: {
+      fr: "Application mobile pour créer des cartes bancaires virtuelles alimentées via Mobile Money et les utiliser pour les paiements en ligne.",
+      en: "Mobile app to create virtual bank cards funded via Mobile Money for online payments.",
+    },
+    context: {
+      fr: "Monix (éditeur : Digitalix payments Ltd) permet aux utilisateurs de créer des cartes bancaires virtuelles, de les alimenter par Mobile Money et de les utiliser pour des paiements en ligne, avec support des cartes 3D Secure.",
+      en: "Monix (publisher: Digitalix payments Ltd) enables users to create virtual bank cards, fund them via Mobile Money, and use them for online payments, including 3D Secure card support.",
+    },
+    achievements: {
+      fr: [
+        "Création de cartes bancaires virtuelles.",
+        "Recharge et retrait via Mobile Money.",
+        "Support des cartes 3D Secure.",
+        "Système de parrainage.",
+      ],
+      en: [
+        "Virtual bank card creation.",
+        "Top-up and withdrawal via Mobile Money.",
+        "3D Secure card support.",
+        "Referral system.",
+      ],
+    },
+    technologies: [],
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.monix.monix.monix&hl=fr",
+        kind: "playstore",
+      },
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/cm/app/monix-cartes-bancaires/id6745223995",
+        kind: "appstore",
+      },
+    ],
+  },
+
   {
     slug: "lemlist",
     featured: false,
-    category: "enterprise",
+    categories: ["enterprise", "web"],
     imageKey: "lemlist",
     title: {
       fr: "Lemlist — Outils d'acquisition utilisateurs",
@@ -182,10 +383,11 @@ export const projects: Project[] = [
     },
     technologies: ["Node.js", "React", "TypeScript", "Docker"],
   },
+
   {
     slug: "constellio-nano-dev",
     featured: false,
-    category: "enterprise",
+    categories: ["enterprise"],
     imageKey: null,
     title: {
       fr: "Constellio — Mission via Nano Dev SARL",
@@ -217,11 +419,12 @@ export const projects: Project[] = [
     },
     technologies: ["TypeScript", "React", "Node.js", "PostgreSQL"],
   },
+
   {
     slug: "avomark",
     featured: false,
-    category: "enterprise",
-    imageKey: null,
+    categories: ["enterprise"],
+    imageKey: "avomark",
     title: {
       fr: "Avomark — Plateforme de fidélisation client",
       en: "Avomark — Customer Loyalty Platform",
@@ -253,12 +456,13 @@ export const projects: Project[] = [
       ],
     },
     technologies: [".NET", "C#", "MVC", "Angular", "TypeScript", "SQL Server"],
-    links: [{ label: "avomark.co", url: "https://avomark.co" }],
+    links: [{ label: "avomark.co", url: "https://avomark.co", kind: "web" }],
   },
+
   {
     slug: "erp-dgi-congo",
     featured: false,
-    category: "enterprise",
+    categories: ["enterprise"],
     imageKey: null,
     title: {
       fr: "ERP DGI Congo — Direction Générale des Impôts",
@@ -292,10 +496,11 @@ export const projects: Project[] = [
     },
     technologies: ["Angular", "TypeScript", "REST API"],
   },
+
   {
     slug: "bridge-africa",
     featured: false,
-    category: "enterprise",
+    categories: ["enterprise", "web"],
     imageKey: null,
     title: {
       fr: "Bridge Africa Ventures — Présence digitale",
@@ -327,8 +532,14 @@ export const projects: Project[] = [
         "Work on cross-platform compatibility and accessibility for low-connectivity zones.",
       ],
     },
-    technologies: ["React", "JavaScript", "Node.js", "REST API"],
-    links: [{ label: "bridgeafricaventures.com", url: "https://www.bridgeafrica.bridgeafricaventures.com/" }],
+    technologies: ["Vue.js", "JavaScript", "Node.js", "REST API"],
+    links: [
+      {
+        label: "bridgeafricaventures.com",
+        url: "https://www.bridgeafrica.bridgeafricaventures.com/",
+        kind: "web",
+      },
+    ],
   },
 ];
 
