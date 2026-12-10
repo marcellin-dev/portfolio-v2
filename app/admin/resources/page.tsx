@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import Link from "next/link";
 import {
   publishResourceAction,
@@ -40,7 +39,7 @@ export default async function AdminResourcesPage() {
   const { items: resources, total } = await getResources();
 
   return (
-    <AdminShell>
+    <>
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-xl font-heading font-bold text-forest-dark">Ressources</h1>
@@ -122,6 +121,6 @@ export default async function AdminResourcesPage() {
           </table>
         </div>
       )}
-    </AdminShell>
+    </>
   );
 }

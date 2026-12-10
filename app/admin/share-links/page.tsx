@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import ShareLinksManager from "@/components/admin/share-links/ShareLinksManager";
 
 async function getShareLinks() {
@@ -36,9 +35,5 @@ export default async function AdminShareLinksPage() {
     getResources(),
   ]);
 
-  return (
-    <AdminShell>
-      <ShareLinksManager links={links} resources={resources} />
-    </AdminShell>
-  );
+  return <ShareLinksManager links={links} resources={resources} />;
 }

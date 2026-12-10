@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import "@/features/free-tools/registry";
 import { getAllTools } from "@/features/free-tools/registry/registry";
 
@@ -23,7 +22,7 @@ export default async function AdminToolsPage() {
   const settingsMap = new Map(settings.map((s) => [s.toolId, s]));
 
   return (
-    <AdminShell>
+    <>
       <h1 className="text-xl font-heading font-bold text-forest-dark mb-6">Outils</h1>
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -78,6 +77,6 @@ export default async function AdminToolsPage() {
           </tbody>
         </table>
       </div>
-    </AdminShell>
+    </>
   );
 }

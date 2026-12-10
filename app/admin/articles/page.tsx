@@ -2,7 +2,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import { findAllArticles } from "@/features/articles/repositories/article.repository";
 import { toggleArticleDraftAction, deleteArticleAction } from "@/features/articles/actions";
 
@@ -19,7 +18,7 @@ export default async function AdminArticlesPage() {
   const articles = await findAllArticles();
 
   return (
-    <AdminShell>
+    <>
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="font-heading font-black text-2xl text-forest-dark">Articles</h1>
@@ -77,9 +76,7 @@ export default async function AdminArticlesPage() {
                       >
                         Modifier
                       </Link>
-                      <form
-                        action={toggleArticleDraftAction.bind(null, article.id, !article.draft)}
-                      >
+                      <form action={toggleArticleDraftAction.bind(null, article.id, !article.draft)}>
                         <button type="submit" className="text-xs text-forest-dark/50 hover:text-forest-dark">
                           {article.draft ? "Publier" : "Dépublier"}
                         </button>
@@ -103,6 +100,6 @@ export default async function AdminArticlesPage() {
           </table>
         </div>
       )}
-    </AdminShell>
+    </>
   );
 }

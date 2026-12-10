@@ -2,7 +2,6 @@ import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import ArticleForm from "@/components/admin/articles/ArticleForm";
 import { findArticleById } from "@/features/articles/repositories/article.repository";
 import { updateArticleAction } from "@/features/articles/actions";
@@ -19,7 +18,7 @@ export default async function EditArticlePage({ params }: { params: { id: string
   const boundAction = updateArticleAction.bind(null, article.id);
 
   return (
-    <AdminShell>
+    <>
       <div className="mb-8">
         <Link href="/admin/articles" className="text-sm text-forest-dark/50 hover:text-forest">
           ← Articles
@@ -42,6 +41,6 @@ export default async function EditArticlePage({ params }: { params: { id: string
           action={boundAction}
         />
       </div>
-    </AdminShell>
+    </>
   );
 }

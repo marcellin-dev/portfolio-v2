@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import { createResourceAction } from "@/features/resources/actions";
 
 const RESOURCE_TYPES = [
@@ -14,8 +13,7 @@ export default async function NewResourcePage() {
   if (!verifySession(token)) redirect("/admin");
 
   return (
-    <AdminShell>
-      <div className="max-w-2xl">
+    <div className="max-w-2xl">
         <h1 className="text-xl font-heading font-bold text-forest-dark mb-6">
           Nouvelle ressource
         </h1>
@@ -93,8 +91,7 @@ export default async function NewResourcePage() {
             </a>
           </div>
         </form>
-      </div>
-    </AdminShell>
+    </div>
   );
 }
 

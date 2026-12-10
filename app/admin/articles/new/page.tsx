@@ -2,7 +2,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { verifySession } from "@/lib/admin/auth";
-import AdminShell from "@/components/admin/AdminShell";
 import ArticleForm from "@/components/admin/articles/ArticleForm";
 import { createArticleAction } from "@/features/articles/actions";
 
@@ -13,7 +12,7 @@ export default function NewArticlePage() {
   if (!verifySession(token)) redirect("/admin");
 
   return (
-    <AdminShell>
+    <>
       <div className="mb-8">
         <Link href="/admin/articles" className="text-sm text-forest-dark/50 hover:text-forest">
           ← Articles
@@ -23,6 +22,6 @@ export default function NewArticlePage() {
       <div className="bg-white rounded-xl border border-forest-dark/10 p-6">
         <ArticleForm action={createArticleAction} />
       </div>
-    </AdminShell>
+    </>
   );
 }
