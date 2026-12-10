@@ -18,12 +18,68 @@ export function generateMetadata({ params }: { params: { locale: string } }) {
   };
 }
 
+type UnifiedArticle = {
+  slug: string;
+  title: string;
+  description: string;
+  category: ArticleCategory;
+  date: string;
+  readingTime: number;
+  locale: "fr" | "both";
+  source: "static" | "db";
+};
+
+async function getDbArticles(): Promise<UnifiedArticle[]> {
+  try {
+    const { findPublishedArticles } = await import(
+      "@/features/articles/repositories/article.repository"
+    );
+    const rows = await findPublishedArticles();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return rows.map((r: any) => ({
+      slug: r.slug,
+      title: r.title,
+      description: r.description,
+      category: r.category as ArticleCategory,
+      date: (r.publishedAt ?? r.createdAt).toISOString().slice(0, 10),
+      readingTime: r.readingTime,
+      locale: "fr" as const,
+      source: "db" as const,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 const categoryOrder: ArticleCategory[] = ["ia", "devops", "metier"];
 
-export default function BlogPage({ params }: { params: { locale: string } }) {
+export default async function BlogPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const t = getTranslations(locale).blog;
-  const articles = getPublishedArticles();
+
+  const staticArticles: UnifiedArticle[] = getPublishedArticles().map((a) => ({
+    slug: a.slug,
+    title: a.title.fr ?? "",
+    description: a.description.fr ?? "",
+    category: a.category,
+    date: a.date,
+    readingTime: a.readingTime,
+    locale: a.locale,
+    source: "static" as const,
+  }));
+
+  const dbArticles = await getDbArticles();
+
+  // Merge: DB articles first, then static; deduplicate by slug
+  const seen = new Set<string>();
+  const articles: UnifiedArticle[] = [];
+  for (const a of [...dbArticles, ...staticArticles]) {
+    if (!seen.has(a.slug)) {
+      seen.add(a.slug);
+      articles.push(a);
+    }
+  }
+  articles.sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="max-w-content mx-auto px-6 py-16">
@@ -37,7 +93,7 @@ export default function BlogPage({ params }: { params: { locale: string } }) {
         </h1>
       </AnimateOnScroll>
 
-      {/* Category filter — static display, no JS filtering for simplicity */}
+      {/* Category filter */}
       <div className="flex flex-wrap gap-2 mb-12">
         {categoryOrder.map((cat) => (
           <span
@@ -63,11 +119,11 @@ export default function BlogPage({ params }: { params: { locale: string } }) {
                   href={`/${locale}/blog/${article.slug}`}
                   className="hover:text-forest transition-colors"
                 >
-                  {article.title.fr}
+                  {article.title}
                 </Link>
               </h2>
               <p className="text-sm text-forest-dark/60 leading-relaxed mb-5">
-                {article.description.fr}
+                {article.description}
               </p>
               <div className="flex items-center justify-between text-xs text-forest-dark/40">
                 <time dateTime={article.date}>{formatDate(article.date, locale)}</time>

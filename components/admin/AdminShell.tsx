@@ -7,6 +7,7 @@ import { logoutAction } from "@/app/admin/actions";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Tableau de bord", exact: true },
+  { href: "/admin/articles", label: "Articles" },
   { href: "/admin/resources", label: "Ressources" },
   { href: "/admin/share-links", label: "Liens de partage" },
   { href: "/admin/tools", label: "Outils" },

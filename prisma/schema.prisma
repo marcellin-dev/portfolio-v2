@@ -138,6 +138,24 @@ model ToolSetting {
   @@map("tool_settings")
 }
 
+model Article {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  description String    @db.Text
+  content     String    @db.Text
+  category    String    @default("ia")
+  draft       Boolean   @default(true)
+  readingTime Int       @default(5) @map("reading_time")
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([slug])
+  @@index([draft, publishedAt])
+  @@map("articles")
+}
+
 model ShareLink {
   id          String          @id @default(cuid())
   code        String          @unique
