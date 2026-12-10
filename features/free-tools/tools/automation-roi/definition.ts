@@ -1,6 +1,6 @@
 import type { ToolDefinition } from "@/features/free-tools/types";
 import { registerTool } from "@/features/free-tools/registry/registry";
-import AutomationRoiCalculator from "./components/AutomationRoiCalculator";
+import SimulatorShell from "./components/SimulatorShell";
 
 const automationRoiTool: ToolDefinition = {
   id: "automation-roi",
@@ -9,28 +9,28 @@ const automationRoiTool: ToolDefinition = {
   icon: "📊",
   tags: ["roi", "automation", "finance", "productivity"],
   features: { exportPdf: false, share: true, saveLocally: false },
-  version: "1.0.0",
+  version: "2.0.0",
   translations: {
     fr: {
-      name: "Calculateur ROI Automatisation",
-      description: "Évaluez le retour sur investissement de l'automatisation de vos processus répétitifs.",
+      name: "Simulateur ROI Automatisation",
+      description: "Calculez le ROI financier et économique de l'automatisation de vos processus — NPV, TRI, flux mensuel, scénarios.",
       longDescription:
-        "Simulez en quelques minutes la valeur économique de l'automatisation de vos tâches répétitives : coût des tâches actuelles, valeur du temps libéré, gain net estimé, délai de récupération et projections sur 36 mois.",
-      seoTitle: "Calculateur ROI Automatisation | Simulez votre retour sur investissement",
+        "Simulateur financier complet : ROI financier (trésorerie réelle) vs ROI économique (valeur pleine), NPV actualisé, TRI annualisé, délai de rentabilité, flux de trésorerie mensuel sur 60 mois, 3 scénarios (pessimiste/réaliste/optimiste). Aucune inscription, aucune donnée transmise au serveur.",
+      seoTitle: "Simulateur ROI Automatisation | Analyse financière complète gratuite",
       seoDescription:
-        "Calculez gratuitement le ROI de l'automatisation de vos processus : gain en heures, valeur économique, délai de récupération. Résultats instantanés.",
+        "Simulez le ROI de l'automatisation : NPV, TRI, payback, flux mensuel, 3 scénarios. Résultats instantanés, aucune donnée envoyée.",
     },
     en: {
-      name: "Automation ROI Calculator",
-      description: "Evaluate the return on investment of automating your repetitive processes.",
+      name: "Automation ROI Simulator",
+      description: "Calculate financial and economic ROI for process automation — NPV, IRR, monthly cash flows, scenarios.",
       longDescription:
-        "Simulate in minutes the economic value of automating repetitive tasks: current task costs, freed-time value, estimated net gain, payback period and 36-month projections.",
-      seoTitle: "Automation ROI Calculator | Simulate your return on investment",
+        "Full financial simulator: Financial ROI (real cash savings) vs Economic ROI (full capacity value), discounted NPV, annualized IRR, payback period, monthly cash flows over 60 months, 3 scenarios (pessimistic/realistic/optimistic). No sign-up, no server-side data.",
+      seoTitle: "Automation ROI Simulator | Free Full Financial Analysis",
       seoDescription:
-        "Free ROI calculator for process automation: recovered hours, economic value, payback period. Instant results.",
+        "Simulate automation ROI: NPV, IRR, payback, monthly cash flows, 3 scenarios. Instant results, nothing sent to server.",
     },
   },
-  component: AutomationRoiCalculator,
+  component: SimulatorShell,
 };
 
 registerTool(automationRoiTool);
