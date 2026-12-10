@@ -30,11 +30,13 @@ function detectLocale(request: NextRequest): Locale {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Skip static files, API routes, Next.js internals, and admin
+  // Skip static files, API routes, Next.js internals, admin and share links
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/admin") ||
+    pathname.startsWith("/s/") ||
+    pathname === "/s" ||
     pathname.includes(".") ||
     pathname.startsWith("/favicon")
   ) {

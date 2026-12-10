@@ -16,6 +16,9 @@ const nextConfig = {
       "@react-email/render",
       "@react-email/tailwind",
       "resend",
+      "@prisma/client",
+      "@aws-sdk/client-s3",
+      "@aws-sdk/s3-request-presigner",
     ],
   },
 };

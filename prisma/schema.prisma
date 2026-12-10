@@ -1,0 +1,164 @@
+// Prisma schema — Neon PostgreSQL
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ── Enums ─────────────────────────────────────────────────────────────────────
+
+enum ResourceStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ResourceVisibility {
+  PUBLIC
+  UNLISTED
+  PRIVATE
+}
+
+enum ResourceType {
+  PDF
+  DOCUMENT
+  ZIP
+  TEMPLATE
+  WORKFLOW_N8N
+  PROMPT
+  JSON
+  GITHUB_REPO
+  EXTERNAL_LINK
+  ARTICLE
+  TEXT
+}
+
+enum ShareLinkTarget {
+  RESOURCE
+  TOOL
+  PROJECT
+  PAGE
+}
+
+// ── Models ────────────────────────────────────────────────────────────────────
+
+model Category {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String?
+  createdAt   DateTime   @default(now()) @map("created_at")
+  resources   Resource[]
+
+  @@map("categories")
+}
+
+model Tag {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  name      String
+  createdAt DateTime      @default(now()) @map("created_at")
+  resources ResourceTag[]
+
+  @@map("tags")
+}
+
+model Resource {
+  id               String             @id @default(cuid())
+  slug             String             @unique
+  title            String
+  shortDescription String?            @map("short_description")
+  content          String?            @db.Text
+  coverImageUrl    String?            @map("cover_image_url")
+  type             ResourceType
+  externalUrl      String?            @map("external_url")
+  categoryId       String?            @map("category_id")
+  language         String             @default("fr")
+  version          String             @default("1.0")
+  status           ResourceStatus     @default(DRAFT)
+  visibility       ResourceVisibility @default(PRIVATE)
+  featured         Boolean            @default(false)
+  seoTitle         String?            @map("seo_title")
+  seoDescription   String?            @map("seo_description")
+  publishedAt      DateTime?          @map("published_at")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+
+  category   Category?     @relation(fields: [categoryId], references: [id])
+  files      ResourceFile[]
+  tags       ResourceTag[]
+  shareLinks ShareLink[]
+
+  @@index([status, visibility])
+  @@index([slug])
+  @@map("resources")
+}
+
+model ResourceFile {
+  id         String   @id @default(cuid())
+  resourceId String   @map("resource_id")
+  storageKey String   @map("storage_key")
+  fileName   String   @map("file_name")
+  mimeType   String   @map("mime_type")
+  sizeBytes  Int      @map("size_bytes")
+  version    String   @default("1.0")
+  isPrimary  Boolean  @default(false) @map("is_primary")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@map("resource_files")
+}
+
+model ResourceTag {
+  resourceId String @map("resource_id")
+  tagId      String @map("tag_id")
+
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  tag      Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, tagId])
+  @@map("resource_tags")
+}
+
+model ToolSetting {
+  id           String   @id @default(cuid())
+  toolId       String   @unique @map("tool_id")
+  enabled      Boolean  @default(true)
+  featured     Boolean  @default(false)
+  displayOrder Int      @default(0) @map("display_order")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("tool_settings")
+}
+
+model ShareLink {
+  id          String          @id @default(cuid())
+  code        String          @unique
+  name        String
+  target      ShareLinkTarget
+  resourceId  String?         @map("resource_id")
+  toolSlug    String?         @map("tool_slug")
+  projectSlug String?         @map("project_slug")
+  customPath  String?         @map("custom_path")
+  utmSource   String?         @map("utm_source")
+  utmMedium   String?         @map("utm_medium")
+  utmCampaign String?         @map("utm_campaign")
+  utmContent  String?         @map("utm_content")
+  expiresAt   DateTime?       @map("expires_at")
+  active      Boolean         @default(true)
+  note        String?
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  resource Resource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+
+  @@index([code])
+  @@map("share_links")
+}

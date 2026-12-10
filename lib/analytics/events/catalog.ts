@@ -23,6 +23,60 @@ const CommonPropsSchema = z.object({
 export const EventSchemas = {
   portfolio_page_viewed: CommonPropsSchema,
 
+  // ── Free Tools ──────────────────────────────────────────────────────────────
+  tool_viewed: CommonPropsSchema.extend({
+    tool_id: z.string().max(100),
+    tool_slug: z.string().max(100),
+  }),
+
+  tool_started: CommonPropsSchema.extend({
+    tool_id: z.string().max(100),
+    tool_slug: z.string().max(100),
+  }),
+
+  tool_completed: CommonPropsSchema.extend({
+    tool_id: z.string().max(100),
+    tool_slug: z.string().max(100),
+  }),
+
+  tool_report_download_requested: CommonPropsSchema.extend({
+    tool_id: z.string().max(100),
+    tool_slug: z.string().max(100),
+  }),
+
+  tool_shared: CommonPropsSchema.extend({
+    tool_id: z.string().max(100),
+    tool_slug: z.string().max(100),
+  }),
+
+  // ── Resources ───────────────────────────────────────────────────────────────
+  resource_viewed: CommonPropsSchema.extend({
+    resource_id: z.string().max(100),
+    resource_slug: z.string().max(100),
+    resource_type: z.string().max(50),
+  }),
+
+  resource_download_requested: CommonPropsSchema.extend({
+    resource_id: z.string().max(100),
+    resource_slug: z.string().max(100),
+  }),
+
+  resource_external_link_clicked: CommonPropsSchema.extend({
+    resource_id: z.string().max(100),
+    resource_slug: z.string().max(100),
+  }),
+
+  resource_shared: CommonPropsSchema.extend({
+    resource_id: z.string().max(100),
+    resource_slug: z.string().max(100),
+  }),
+
+  // ── Share Links ─────────────────────────────────────────────────────────────
+  share_link_opened: CommonPropsSchema.extend({
+    share_link_code: z.string().max(20),
+    target: z.string().max(50),
+  }),
+
   portfolio_visit_engaged: CommonPropsSchema.extend({
     visible_seconds: z.number().int().min(10).max(3600),
   }),
