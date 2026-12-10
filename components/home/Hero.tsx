@@ -40,6 +40,13 @@ export default function Hero({ locale }: HeroProps) {
                 <span aria-hidden="true">→</span>
               </Link>
               <Link
+                href={`/${locale}/tools`}
+                className="inline-flex items-center gap-2 bg-terracotta/10 border border-terracotta/30 text-terracotta-dark text-sm font-semibold px-5 py-3.5 rounded-lg hover:bg-terracotta/15 transition-colors"
+              >
+                {locale === "fr" ? "Outils gratuits" : "Free tools"}
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
                 href={`/${locale}/recruteur`}
                 className="inline-flex items-center gap-2 border border-forest-dark/25 text-forest-dark text-sm font-medium px-5 py-3.5 rounded-lg hover:border-forest hover:text-forest transition-colors"
               >

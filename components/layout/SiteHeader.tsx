@@ -35,6 +35,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
     { href: `/${locale}#services`, label: locale === "fr" ? "Services" : "Services" },
     { href: `/${locale}/realisations`, label: t.nav.realisations },
     { href: `/${locale}/blog`, label: t.nav.blog },
+    { href: `/${locale}/tools`, label: t.nav.tools },
   ];
 
   function isActive(href: string) {
