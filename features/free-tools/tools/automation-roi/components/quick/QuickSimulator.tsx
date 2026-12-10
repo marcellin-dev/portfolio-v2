@@ -6,6 +6,7 @@ import QuickResults from "./QuickResults";
 import { QUICK_MODE_DEFAULTS } from "../../constants/defaults";
 import { runSimulation } from "../../domain/simulation-engine";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { useToolAnalytics } from "../../hooks/useToolAnalytics";
 import type { QuickModeInput } from "../../types";
 import type { ToolComponentProps } from "@/features/free-tools/types";
 
@@ -16,6 +17,8 @@ export default function QuickSimulator({ locale }: ToolComponentProps) {
   );
 
   const result = useMemo(() => runSimulation(input), [input]);
+
+  useToolAnalytics({ mode: "quick", locale, input, result });
 
   return (
     <div className="w-full">

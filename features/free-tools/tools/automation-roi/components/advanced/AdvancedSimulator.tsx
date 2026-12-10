@@ -7,6 +7,7 @@ import { ADVANCED_MODE_DEFAULTS } from "../../constants/defaults";
 import { aggregateProcesses } from "../../domain/process/multi-process";
 import { runSimulation } from "../../domain/simulation-engine";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { useToolAnalytics } from "../../hooks/useToolAnalytics";
 import type { AdvancedModeInput } from "../../types";
 
 interface Props {
@@ -24,6 +25,8 @@ export default function AdvancedSimulator({ locale }: Props) {
     const r = runSimulation(aggregated);
     return { ...r, mode: "advanced" as const };
   }, [input]);
+
+  useToolAnalytics({ mode: "advanced", locale, input, result });
 
   return (
     <div className="w-full">

@@ -156,6 +156,22 @@ model Article {
   @@map("articles")
 }
 
+model ToolUsageEvent {
+  id            String   @id @default(cuid())
+  toolId        String   @map("tool_id")
+  sessionId     String   @map("session_id")
+  mode          String   // "quick" | "advanced"
+  locale        String
+  input         Json     // full input snapshot (QuickModeInput or AdvancedModeInput)
+  resultSummary Json     @map("result_summary") // key metrics: roiFinancial, npvFinancial, irrAnnual, paybackMonths, tco, annualSaving
+  userAgent     String?  @map("user_agent")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([toolId, createdAt])
+  @@index([sessionId])
+  @@map("tool_usage_events")
+}
+
 model ShareLink {
   id          String          @id @default(cuid())
   code        String          @unique
