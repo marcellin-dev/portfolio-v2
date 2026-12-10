@@ -1,7 +1,6 @@
 import { prisma } from "@/infrastructure/database/prisma";
 import type { ArticleFormData } from "../schemas";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = prisma as any;
 
 export async function findAllArticles() {

@@ -50,7 +50,6 @@ export default async function AdminArticlesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-forest-dark/5">
-              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {articles.map((article: any) => (
                 <tr key={article.id} className="hover:bg-gray-50/50">
                   <td className="px-4 py-3">

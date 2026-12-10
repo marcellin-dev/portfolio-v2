@@ -35,7 +35,6 @@ async function getDbArticles(): Promise<UnifiedArticle[]> {
       "@/features/articles/repositories/article.repository"
     );
     const rows = await findPublishedArticles();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return rows.map((r: any) => ({
       slug: r.slug,
       title: r.title,
