@@ -31,6 +31,8 @@ export interface ToolDefinition {
   tags: string[];
   features: ToolFeatures;
   version: string;
+  /** Use full page width — no sidebar, no extra white-box wrapper */
+  fullWidth?: boolean;
   translations: {
     fr: ToolTranslations;
     en: ToolTranslations;

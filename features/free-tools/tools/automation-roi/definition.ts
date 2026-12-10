@@ -9,6 +9,7 @@ const automationRoiTool: ToolDefinition = {
   icon: "📊",
   tags: ["roi", "automation", "finance", "productivity"],
   features: { exportPdf: false, share: true, saveLocally: false },
+  fullWidth: true,
   version: "2.0.0",
   translations: {
     fr: {

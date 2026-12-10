@@ -35,7 +35,6 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
     { href: `/${locale}#services`, label: locale === "fr" ? "Services" : "Services" },
     { href: `/${locale}/realisations`, label: t.nav.realisations },
     { href: `/${locale}/blog`, label: t.nav.blog },
-    { href: `/${locale}/tools`, label: t.nav.tools },
   ];
 
   function isActive(href: string) {
@@ -85,6 +84,18 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             }`}
           >
             {t.nav.recruiter}
+          </Link>
+
+          {/* Tools link */}
+          <Link
+            href={`/${locale}/tools`}
+            className={`text-sm font-medium transition-colors hover:text-forest ${
+              isActive(`/${locale}/tools`)
+                ? "text-forest font-semibold"
+                : "text-forest-dark/70"
+            }`}
+          >
+            {t.nav.tools}
           </Link>
 
           {/* Separator */}
@@ -168,6 +179,15 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             onClick={() => setMenuOpen(false)}
           >
             {t.nav.recruiter}
+          </Link>
+          <Link
+            href={`/${locale}/tools`}
+            className={`text-sm font-medium transition-colors ${
+              isActive(`/${locale}/tools`) ? "text-forest font-semibold" : "text-forest-dark/70"
+            }`}
+            onClick={() => setMenuOpen(false)}
+          >
+            {t.nav.tools}
           </Link>
           <Link
             href={`/${locale}/contact`}

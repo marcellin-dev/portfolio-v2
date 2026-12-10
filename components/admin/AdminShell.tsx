@@ -92,7 +92,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            <p className="text-[10px] font-semibold text-ivory/30 uppercase tracking-widest px-2 mb-1.5">
+            <p className="text-[10px] font-semibold text-ivory/50 uppercase tracking-widest px-2 mb-1.5">
               {group.label}
             </p>
             <div className="space-y-0.5">
@@ -104,7 +104,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                   className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive(item.href, item.exact)
                       ? "bg-ivory/15 text-ivory"
-                      : "text-ivory/55 hover:text-ivory hover:bg-ivory/8"
+                      : "text-ivory/80 hover:text-ivory hover:bg-ivory/10"
                   }`}
                 >
                   <span className="shrink-0">{item.icon}</span>
@@ -121,7 +121,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <Link
           href="/"
           target="_blank"
-          className="flex items-center gap-2 text-xs text-ivory/40 hover:text-ivory/70 transition-colors mb-3"
+          className="flex items-center gap-2 text-xs text-ivory/60 hover:text-ivory transition-colors mb-3"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
@@ -131,7 +131,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <form action={logoutAction}>
           <button
             type="submit"
-            className="flex items-center gap-2 text-xs text-ivory/40 hover:text-red-300 transition-colors w-full"
+            className="flex items-center gap-2 text-xs text-ivory/60 hover:text-red-300 transition-colors w-full"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
@@ -181,7 +181,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
           {NAV_GROUPS.map((group) => (
             <div key={group.label}>
-              <p className="text-[10px] font-semibold text-ivory/30 uppercase tracking-widest px-2 mb-1.5">
+              <p className="text-[10px] font-semibold text-ivory/50 uppercase tracking-widest px-2 mb-1.5">
                 {group.label}
               </p>
               <div className="space-y-0.5">
@@ -193,7 +193,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       isActive(item.href, item.exact)
                         ? "bg-ivory/15 text-ivory"
-                        : "text-ivory/55 hover:text-ivory hover:bg-ivory/8"
+                        : "text-ivory/80 hover:text-ivory hover:bg-ivory/10"
                     }`}
                   >
                     <span className="shrink-0">{item.icon}</span>
@@ -208,7 +208,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-2 text-xs text-ivory/40 hover:text-ivory/70 transition-colors mb-3"
+            className="flex items-center gap-2 text-xs text-ivory/60 hover:text-ivory transition-colors mb-3"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
@@ -218,7 +218,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <form action={logoutAction}>
             <button
               type="submit"
-              className="flex items-center gap-2 text-xs text-ivory/40 hover:text-red-300 transition-colors w-full"
+              className="flex items-center gap-2 text-xs text-ivory/60 hover:text-red-300 transition-colors w-full"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
