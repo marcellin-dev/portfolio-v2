@@ -83,8 +83,24 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Print styles for CV page */
+/* Print styles — CV page + ROI simulator PDF export */
 @media print {
   .no-print { display: none !important; }
   body { background: white; color: black; }
+
+  /* Hide global chrome when printing the simulator */
+  header, footer, nav, [data-print-hide] { display: none !important; }
+
+  /* Ensure simulator content prints fully expanded */
+  [data-print-show] { display: block !important; }
+
+  /* Keep white backgrounds, remove borders that don't print well */
+  .bg-ivory, .bg-ivory\/60 { background: white !important; }
+
+  /* Page breaks */
+  .print\:break-before { page-break-before: always; }
+  .print\:break-after  { page-break-after: always; }
+
+  /* Charts: recharts renders SVG — keep at reasonable size */
+  .recharts-responsive-container { max-height: 180px; }
 }

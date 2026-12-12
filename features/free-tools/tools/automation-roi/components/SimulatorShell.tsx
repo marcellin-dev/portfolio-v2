@@ -36,6 +36,7 @@ export default function SimulatorShell({ locale }: ToolComponentProps) {
         {MODES.map((m) => (
           <button
             key={m.id}
+            data-testid={`mode-${m.id}`}
             type="button"
             onClick={() => setMode(m.id)}
             className={[

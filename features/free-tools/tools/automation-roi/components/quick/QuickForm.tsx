@@ -79,20 +79,20 @@ export default function QuickForm({ value, onChange, locale }: Props) {
         <p className={SECTION}>{t.baseline}</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className={LABEL}>{t.employees}</label>
-            <input type="number" min={1} max={100000} step={1} value={value.employeeCount} onChange={num("employeeCount")} className={FIELD} />
+            <label htmlFor="qf-employees" className={LABEL}>{t.employees}</label>
+            <input id="qf-employees" type="number" min={1} max={100000} step={1} value={value.employeeCount} onChange={num("employeeCount")} className={FIELD} />
           </div>
           <div>
-            <label className={LABEL}>{t.dailyHours}</label>
-            <input type="number" min={0.1} max={24} step={0.5} value={value.dailyProcessHours} onChange={num("dailyProcessHours")} className={FIELD} />
+            <label htmlFor="qf-daily-hours" className={LABEL}>{t.dailyHours}</label>
+            <input id="qf-daily-hours" type="number" min={0.1} max={24} step={0.5} value={value.dailyProcessHours} onChange={num("dailyProcessHours")} className={FIELD} />
           </div>
           <div>
-            <label className={LABEL}>{t.hourlyCost}</label>
-            <input type="number" min={1} max={10000} step={1} value={value.loadedHourlyCost} onChange={num("loadedHourlyCost")} className={FIELD} />
+            <label htmlFor="qf-hourly-cost" className={LABEL}>{t.hourlyCost}</label>
+            <input id="qf-hourly-cost" type="number" min={1} max={10000} step={1} value={value.loadedHourlyCost} onChange={num("loadedHourlyCost")} className={FIELD} />
           </div>
           <div>
-            <label className={LABEL}>{t.workingDays}</label>
-            <input type="number" min={50} max={365} step={1} value={value.workingDaysPerYear} onChange={num("workingDaysPerYear")} className={FIELD} />
+            <label htmlFor="qf-working-days" className={LABEL}>{t.workingDays}</label>
+            <input id="qf-working-days" type="number" min={50} max={365} step={1} value={value.workingDaysPerYear} onChange={num("workingDaysPerYear")} className={FIELD} />
           </div>
         </div>
       </section>
@@ -114,12 +114,12 @@ export default function QuickForm({ value, onChange, locale }: Props) {
         <p className={SECTION}>{t.investment}</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className={LABEL}>{t.implCost}</label>
-            <input type="number" min={0} step={500} value={value.implementationCost} onChange={num("implementationCost")} className={FIELD} />
+            <label htmlFor="qf-impl-cost" className={LABEL}>{t.implCost}</label>
+            <input id="qf-impl-cost" type="number" min={0} step={500} value={value.implementationCost} onChange={num("implementationCost")} className={FIELD} />
           </div>
           <div>
-            <label className={LABEL}>{t.runCost}</label>
-            <input type="number" min={0} step={50} value={value.monthlyRunCost} onChange={num("monthlyRunCost")} className={FIELD} />
+            <label htmlFor="qf-run-cost" className={LABEL}>{t.runCost}</label>
+            <input id="qf-run-cost" type="number" min={0} step={50} value={value.monthlyRunCost} onChange={num("monthlyRunCost")} className={FIELD} />
           </div>
           <div className="col-span-2">
             <label className={LABEL}>{t.currency}</label>
